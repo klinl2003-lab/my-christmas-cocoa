@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Christmas Cocoa — A0–A1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#174638;color:#26352e;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:auto;padding:16px 13px 42px}.card{background:#fffaf0;border-radius:22px;padding:21px;margin:13px 0;box-shadow:0 8px 24px #09251d66}
+.hero{text-align:center;border:3px solid #e8c66c}.eyebrow{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#176b50;font-weight:800}
+h1{font-size:clamp(2.2rem,8vw,3.3rem);line-height:1.04;color:#a8323e;margin:8px 0}h2{color:#176b50;margin:0 0 10px;font-size:1.45rem}
+button{border:0;border-radius:12px;padding:12px 17px;background:#176b50;color:white;font-size:1rem;font-weight:750;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#e8eee8;color:#176b50;border:1px solid #b9cbbd}.choice{display:block;width:100%;text-align:left;background:#f0f3eb;color:#26352e;border:2px solid #dfe6d9;margin:8px 0;padding:13px 15px}
+.choice.selected{border-color:#176b50;background:#e4f0e5}.choice:disabled{opacity:1}.emoji{font-size:2rem;margin-right:8px}.small{font-size:.9rem;color:#647168}.big{font-size:1.3rem;font-weight:800;color:#a8323e}.hidden{display:none}.progress{height:8px;border-radius:9px;background:#dce5d9;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#e8c66c;width:0;transition:width .2s}.feedback{font-weight:750;margin:8px 0}.good{color:#176b50}.drink{text-align:center;background:#f2e7d6;border-radius:17px;padding:16px;margin:12px 0}.cup{font-size:4rem}select{width:100%;padding:12px;border:1px solid #cbd4c8;border-radius:10px;font:inherit;background:white;margin:5px 0 12px}.toast{text-align:center;color:#a8323e;font-weight:800;font-size:1.25rem}
+</style>
+</head>
+<body><main>
+<section class="card hero">
+ <div class="eyebrow">A0–A1 · 10 minutes · English game</div>
+ <div style="font-size:3rem">🎄☕❄️</div>
+ <h1>My Christmas<br>Cocoa</h1>
+ <p><b>Hello!</b> Let's make hot chocolate! ☕</p>
+ <p class="small">Очень простая игра: выбирай картинки, повторяй слова и готовь какао вместе с учителем.</p>
+ <button onclick="show(1)">Start! 🎅</button>
+</section>
+<div class="progress"><div id="bar"></div></div>
+
+<section class="card" id="s1">
+ <div class="eyebrow">1 · Hello!</div><h2>🎅 Hello!</h2>
+ <p><b>Teacher:</b> Hello! How are you?</p>
+ <p>Выбери ответ:</p>
+ <button class="choice" onclick="pickHello(this,'I am happy! 😊')">😊 I am happy!</button>
+ <button class="choice" onclick="pickHello(this,'I am good! 🙂')">🙂 I am good!</button>
+ <button class="choice" onclick="pickHello(this,'I am okay! 😌')">😌 I am okay!</button>
+ <div id="helloFeedback" class="feedback"></div>
+ <button id="helloNext" class="hidden" onclick="next(1)">Next →</button>
+</section>
+
+<section class="card hidden" id="s2">
+ <div class="eyebrow">2 · Words</div><h2>🍫 What is it?</h2>
+ <p>Посмотри на картинку и выбери слово.</p>
+ <div id="wordQuiz"></div><div id="wordFeedback" class="feedback"></div>
+ <button id="wordCheck" onclick="checkWords()">Check ✓</button>
+ <button id="wordNext" class="hidden" onclick="next(2)">Next →</button>
+</section>
+
+<section class="card hidden" id="s3">
+ <div class="eyebrow">3 · Make cocoa</div><h2>🥛 Choose your cocoa!</h2>
+ <p>Выбери, что положим в чашку.</p>
+ <label for="milk"><b>1. Milk</b></label><select id="milk" onchange="updateCup()"><option value="milk">🥛 Milk</option><option value="oat milk">🌾 Oat milk</option></select>
+ <label for="choc"><b>2. Chocolate</b></label><select id="choc" onchange="updateCup()"><option value="milk chocolate">🍫 Milk chocolate</option><option value="dark chocolate">🍫 Dark chocolate</option></select>
+ <label for="top"><b>3. Marshmallows</b></label><select id="top" onchange="updateCup()"><option value="marshmallows">☁️ Marshmallows</option><option value="whipped cream">🍦 Whipped cream</option></select>
+ <div class="drink"><div class="cup">☕</div><div class="big">My hot chocolate</div><div id="summary">Milk + milk chocolate + marshmallows</div><div id="ready" class="hidden">🎉 Ready! Yummy! 😋</div></div>
+ <button onclick="make()">Make it! ☕</button><button id="makeNext" class="hidden" onclick="next(3)">Next →</button>
+</section>
+
+<section class="card hidden" id="s4">
+ <div class="eyebrow">4 · Speak!</div><h2>☁️ Say it in English!</h2>
+ <p>Повтори за учителем. Можно читать с экрана:</p>
+ <div class="drink" style="text-align:left">
+  <p>🥛 <b>I like milk.</b></p>
+  <p>🍫 <b>I like chocolate.</b></p>
+  <p>☁️ <b>I like marshmallows.</b></p>
+  <p>☕ <b>I like hot chocolate!</b></p>
+ </div>
+ <p><b>One last question:</b> Do you like hot chocolate?</p>
+ <button class="choice" onclick="finishAnswer('Yes, I do! 😍')">😍 Yes, I do!</button>
+ <button class="choice" onclick="finishAnswer('No, I don’t. 🙂')">🙂 No, I don't.</button>
+ <div id="lastFeedback" class="feedback"></div>
+ <button id="finish" class="hidden" onclick="next(4)">Finish 🎄</button>
+</section>
+
+<section class="card hidden" id="end">
+ <div style="text-align:center"><div style="font-size:4rem">🎄☕🎁</div><h2>Well done!</h2>
+ <p class="big">You are a Cocoa Star! ⭐</p>
+ <p>You did a great job!</p><div class="toast">Merry Christmas!<br>Happy New Year! ❤️</div>
+ <button onclick="location.reload()">Play again ↻</button></div>
+</section>
+</main>
+<script>
+const words=[{e:"🥛",a:"milk",opts:["milk","juice"]},{e:"🍫",a:"chocolate",opts:["bread","chocolate"]},{e:"☁️",a:"marshmallows",opts:["marshmallows","apples"]}];
+let selected={};
+document.getElementById("wordQuiz").innerHTML=words.map((w,i)=>`<div style="padding:10px 0;border-bottom:1px solid #e5e1d7"><div style="font-size:2.1rem">${w.e}</div>${w.opts.map(o=>`<button class="choice" data-q="${i}" data-v="${o}" onclick="chooseWord(this)">${o}</button>`).join("")}</div>`).join("");
+function show(n){document.getElementById("s"+n).scrollIntoView({behavior:"smooth",block:"start"})}
+function next(n){document.getElementById(n===4?"end":"s"+(n+1)).classList.remove("hidden");if(n<4)document.getElementById("s"+n).classList.add("hidden");document.getElementById("bar").style.width=(n/4*100)+"%";document.getElementById(n===4?"end":"s"+(n+1)).scrollIntoView({behavior:"smooth",block:"start"})}
+function pickHello(btn,msg){document.querySelectorAll("#s1 .choice").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");document.getElementById("helloFeedback").textContent=msg+" Great!";document.getElementById("helloFeedback").className="feedback good";document.getElementById("helloNext").classList.remove("hidden")}
+function chooseWord(btn){let q=btn.dataset.q;selected[q]=btn.dataset.v;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.remove("selected"));btn.classList.add("selected")}
+function checkWords(){if(Object.keys(selected).length!==3){document.getElementById("wordFeedback").textContent="Choose one word for each picture.";document.getElementById("wordFeedback").className="feedback";return}let score=words.filter((w,i)=>selected[i]===w.a).length;document.getElementById("wordFeedback").textContent=`${score}/3. ${score===3?"Excellent! ⭐":"Good try! The answers are: milk, chocolate, marshmallows."}`;document.getElementById("wordFeedback").className="feedback good";document.querySelectorAll("#wordQuiz button").forEach(b=>b.disabled=true);document.getElementById("wordCheck").classList.add("hidden");document.getElementById("wordNext").classList.remove("hidden")}
+function updateCup(){document.getElementById("summary").textContent=[document.getElementById("milk").value,document.getElementById("choc").value,document.getElementById("top").value].join(" + ")}
+function make(){updateCup();document.getElementById("ready").classList.remove("hidden");document.getElementById("makeNext").classList.remove("hidden")}
+function finishAnswer(t){document.getElementById("lastFeedback").textContent=t+" 🎉";document.getElementById("lastFeedback").className="feedback good";document.getElementById("finish").classList.remove("hidden")}
+</script></body></html>
